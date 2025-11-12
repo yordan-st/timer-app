@@ -1,10 +1,179 @@
 .dashboard {
-  display: grid;
-  width: 480px;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.footer {
-  grid-column: span 2;
+/* Timer grid container */
+.dashboard ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+}
+
+/* Individual timer card */
+.dashboard li {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 1.2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.dashboard li:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Timer content styling */
+.timer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.timer-content > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.timer-content label {
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.timer-content input {
+  padding: 0.75rem;
+  border: 1px solid #565656;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease;
+}
+
+.timer-content input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Timer controls */
+.timer-controls {
+  display: flex;
+  flex-direction: row !important;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.timer-controls button {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.timer-controls button:first-child {
+  background: #3b82f6;
+  color: white;
+}
+
+.timer-controls button:first-child:hover {
+  background: #2563eb;
+}
+
+.timer-controls button:nth-child(2) {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.timer-controls button:nth-child(2):hover {
+  background: #e5e7eb;
+}
+
+/* Delete button styling */
+.delete-button {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.delete-button:hover {
+  background: #dc2626;
+}
+
+/* Add timer button */
+.add-timer-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+}
+
+.add-timer-button:hover {
+  background: #059669;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.add-timer-button::before {
+  content: "+";
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 1rem;
+  }
+
+  .dashboard ul {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .dashboard li {
+    padding: 1rem;
+  }
+}
+
+/* Empty state */
+.dashboard ul:empty::after {
+  content: "No timers yet. Click 'Add timer' to create your first one!";
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #6b7280;
+  font-style: italic;
+  padding: 3rem;
+  background: #f9fafb;
+  border: 2px dashed #d1d5db;
+  border-radius: 12px;
 }
