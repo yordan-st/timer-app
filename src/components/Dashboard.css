@@ -1,0 +1,10 @@
+.dashboard {
+  display: grid;
+  width: 480px;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.footer {
+  grid-column: span 2;
+}
